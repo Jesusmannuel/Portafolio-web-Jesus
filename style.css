@@ -1210,3 +1210,80 @@ footer {
         bottom: 10px;
     }
 }
+
+/* ANIMACIONES AL BAJAR POR LA PAGINA */
+
+.reveal-scroll {
+    opacity: 0;
+    transform: translateY(45px);
+    filter: blur(4px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        filter 0.8s ease;
+}
+
+.reveal-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* Animacion desde los lados */
+
+.reveal-left {
+    transform: translateX(-45px);
+}
+
+.reveal-right {
+    transform: translateX(45px);
+}
+
+.reveal-scroll.visible.reveal-left,
+.reveal-scroll.visible.reveal-right {
+    transform: translateX(0);
+}
+
+/* Aparicion de tarjetas */
+
+.skill-card,
+.project-card,
+.timeline-content {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-7px);
+}
+
+/* QUITAR LINEAS DIVISORIAS */
+
+.fact-row {
+    border-bottom: none !important;
+}
+
+.profile-bottom {
+    border-top: none !important;
+}
+
+.timeline {
+    border-left: none !important;
+}
+
+.footer {
+    border-top: none !important;
+}
+
+/* Adaptacion para personas que reducen movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-scroll {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+}
