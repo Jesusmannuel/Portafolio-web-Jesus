@@ -184,3 +184,26 @@ if (welcomeSound) {
     });
 }
 
+    document.addEventListener("DOMContentLoaded", () => {
+    const themeButton = document.querySelector(".theme-toggle");
+
+    if (!themeButton) return;
+
+    // Cargar el tema guardado
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-theme");
+    } else {
+        document.body.classList.remove("dark-theme");
+    }
+
+    // Cambiar entre modo claro y oscuro
+    themeButton.addEventListener("click", () => {
+        document.body.classList.toggle("dark-theme");
+
+        const isDark = document.body.classList.contains("dark-theme");
+
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+});
