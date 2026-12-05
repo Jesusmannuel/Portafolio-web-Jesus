@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
 
     const bienvenida = document.getElementById("welcome-message");
-   // SONIDO DE BIENVENIDA
+// SONIDO DE BIENVENIDA
 const welcomeSound = document.getElementById("welcomeSound");
 
 if (welcomeSound) {
@@ -183,14 +183,4 @@ if (welcomeSound) {
         console.log("El navegador bloqueó la reproducción automática.");
     });
 }
-
-    // Intentar reproducir cuando aparece la bienvenida
-    reproducirBienvenida();
-
-    // Si el navegador bloquea el sonido, permitir activarlo al pulsar
-    bienvenida.addEventListener("click", reproducirBienvenida, {
-        once: true
-    });
-
-});
 
