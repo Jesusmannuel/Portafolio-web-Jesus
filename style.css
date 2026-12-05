@@ -24,10 +24,6 @@ body.dark-theme {
     --primary-dark: #35a9e8;
     --border: #29445b;
     --shadow: 0 12px 35px rgba(0, 0, 0, 0.20);
-
-    --bg-1: #071523;
-    --bg-2: #102b42;
-    --bg-3: #0c1926;
 }
 
 /* CONFIGURACIÓN GENERAL */
@@ -42,24 +38,11 @@ body.dark-theme {
 body {
     position: relative;
     font-family: 'DM Sans', sans-serif;
-
-    background: linear-gradient(
-        -45deg,
-        var(--bg-1),
-        var(--bg-2),
-        var(--bg-3),
-        var(--bg-1)
-    );
-
-    background-size: 400% 400%;
-    background-attachment: scroll;
-
+    background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
     isolation: isolate;
     transition: background 0.3s, color 0.3s;
-
-    animation: portfolioBackground 18s ease infinite;
 }
 
 /* FONDO ANIMADO */
@@ -1527,19 +1510,3 @@ footer {
     }
 }
 
-
-/* FONDO ANIMADO DEL PORTAFOLIO */
-
-@keyframes portfolioBackground {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-}
