@@ -67,3 +67,61 @@ window.addEventListener("load", () => {
     window.scrollTo(0, 0);
 });
 
+/* ANIMACIONES AL DESPLAZARSE */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const elementos = document.querySelectorAll(`
+        .section-heading,
+        .about-text,
+        .fact-card,
+        .timeline-item,
+        .skill-card,
+        .language-strip,
+        .project-card,
+        .contact-copy,
+        .contact-email,
+        .contact-form
+    `);
+
+    elementos.forEach((elemento, index) => {
+        elemento.classList.add("reveal-scroll");
+
+        if (elemento.classList.contains("about-text")) {
+            elemento.classList.add("reveal-left");
+        }
+
+        if (elemento.classList.contains("fact-card")) {
+            elemento.classList.add("reveal-right");
+        }
+
+        elemento.style.transitionDelay = `${(index % 4) * 100}ms`;
+    });
+
+    if ("IntersectionObserver" in window) {
+
+        const observador = new IntersectionObserver((entradas) => {
+
+            entradas.forEach((entrada) => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add("visible");
+                    observador.unobserve(entrada.target);
+                }
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+        elementos.forEach((elemento) => {
+            observador.observe(elemento);
+        });
+
+    } else {
+        elementos.forEach((elemento) => {
+            elemento.classList.add("visible");
+        });
+    }
+
+});
+
