@@ -173,25 +173,16 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
 
     const bienvenida = document.getElementById("welcome-message");
-    const sonido = document.getElementById("welcomeSound");
+   // SONIDO DE BIENVENIDA
+const welcomeSound = document.getElementById("welcomeSound");
 
-    if (!bienvenida || !sonido) return;
+if (welcomeSound) {
+    welcomeSound.volume = 0.45;
 
-    sonido.volume = 0.45;
-
-    function reproducirBienvenida() {
-        sonido.currentTime = 0;
-
-        const reproduccion = sonido.play();
-
-        if (reproduccion) {
-            reproduccion.catch(() => {
-                console.log(
-                    "El navegador necesita una interacción para reproducir el sonido."
-                );
-            });
-        }
-    }
+    welcomeSound.play().catch(() => {
+        console.log("El navegador bloqueó la reproducción automática.");
+    });
+}
 
     // Intentar reproducir cuando aparece la bienvenida
     reproducirBienvenida();
@@ -202,3 +193,4 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
