@@ -1225,21 +1225,7 @@ footer {
 
 /* ANIMACIONES AL BAJAR POR LA PAGINA */
 
-.reveal-scroll {
-    opacity: 0;
-    transform: translateY(45px);
-    filter: blur(4px);
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease,
-        filter 0.8s ease;
-}
 
-.reveal-scroll.visible {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-}
 
 /* APARICION DESDE LOS LADOS */
 
@@ -1254,6 +1240,66 @@ footer {
 .reveal-scroll.visible.reveal-left,
 .reveal-scroll.visible.reveal-right {
     transform: translateX(0);
+}
+
+/* ANIMACIONES AL DESPLAZARSE */
+
+.reveal-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    filter: blur(5px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        filter 0.8s ease;
+}
+
+.reveal-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* ANIMACION DESDE LOS LADOS */
+
+.reveal-left {
+    transform: translateX(-50px);
+}
+
+.reveal-right {
+    transform: translateX(50px);
+}
+
+.reveal-scroll.visible.reveal-left,
+.reveal-scroll.visible.reveal-right {
+    transform: translateX(0);
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.skill-card,
+.project-card,
+.fact-card,
+.timeline-content {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.fact-card:hover,
+.timeline-content:hover {
+    transform: translateY(-7px);
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+    }
 }
 
 /* EFECTO AL PASAR EL CURSOR */
@@ -1366,3 +1412,5 @@ footer {
     color: white;
     transform: translateY(-3px);
 }
+
+
