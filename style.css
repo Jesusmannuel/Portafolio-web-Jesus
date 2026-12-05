@@ -1287,3 +1287,195 @@ footer {
         transition: none;
     }
 }
+
+/* ==================================
+   NUEVAS ANIMACIONES DE DESPLAZAMIENTO
+================================== */
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translate3d(0, 65px, 0) scale(0.96);
+    filter: blur(10px);
+    transition:
+        opacity 1s cubic-bezier(.2,.7,.2,1),
+        transform 1s cubic-bezier(.2,.7,.2,1),
+        filter 1s ease;
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform, filter;
+}
+
+.reveal-on-scroll.reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+}
+
+/* Las tarjetas tendrán un efecto de elevación */
+
+.skill-card,
+.project-card,
+.timeline-content,
+.fact-card {
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease,
+        border-color .45s ease;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.timeline-content:hover,
+.fact-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 22px 45px rgba(45, 133, 185, .18);
+    border-color: var(--primary);
+}
+
+
+/* ==================================
+   FONDO ANIMADO TIPO AURORA
+================================== */
+
+.bubbles-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(53,169,232,.10), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(90,140,255,.10), transparent 38%);
+}
+
+.bubbles-background::before,
+.bubbles-background::after {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: .45;
+    animation: auroraMovimiento 18s ease-in-out infinite alternate;
+}
+
+.bubbles-background::before {
+    background: #53c4ff;
+    top: 5%;
+    left: -180px;
+}
+
+.bubbles-background::after {
+    background: #789aff;
+    right: -180px;
+    bottom: 0;
+    animation-delay: -8s;
+    animation-duration: 22s;
+}
+
+.dark-theme .bubbles-background::before {
+    background: #087fbd;
+    opacity: .35;
+}
+
+.dark-theme .bubbles-background::after {
+    background: #315db8;
+    opacity: .30;
+}
+
+@keyframes auroraMovimiento {
+    0% {
+        transform: translate(0, 0) scale(.85);
+    }
+
+    50% {
+        transform: translate(130px, 100px) scale(1.15);
+    }
+
+    100% {
+        transform: translate(220px, -80px) scale(1);
+    }
+}
+
+
+/* ==================================
+   BIENVENIDA
+================================== */
+
+#welcome-message {
+    background:
+        radial-gradient(circle at center, rgba(35,120,190,.30), transparent 55%),
+        rgba(5, 15, 28, .96);
+}
+
+.welcome-content {
+    animation: bienvenidaEntrada 1.2s cubic-bezier(.16,1,.3,1);
+}
+
+.welcome-icon {
+    animation: iconoBienvenida 2s ease-in-out infinite;
+    box-shadow: 0 0 35px rgba(56,169,232,.45);
+}
+
+.welcome-content h1 {
+    animation: textoBienvenida 1.1s ease .2s both;
+}
+
+.welcome-content p {
+    animation: textoBienvenida 1.1s ease .45s both;
+}
+
+@keyframes bienvenidaEntrada {
+    0% {
+        opacity: 0;
+        transform: translateY(60px) scale(.8);
+        filter: blur(12px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes iconoBienvenida {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(5deg);
+    }
+}
+
+@keyframes textoBienvenida {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll,
+    .welcome-content,
+    .welcome-icon,
+    .welcome-content h1,
+    .welcome-content p,
+    .bubbles-background::before,
+    .bubbles-background::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+        opacity: 1;
+    }
+}
