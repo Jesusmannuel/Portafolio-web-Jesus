@@ -1345,3 +1345,24 @@ footer {
         transform: translate(-50px, 120px) scale(.9);
     }
 }
+
+/* BOTON DE DESCARGA DEL CURRICULUM */
+
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.btn-download:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-3px);
+}
