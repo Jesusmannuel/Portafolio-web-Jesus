@@ -198,12 +198,33 @@ if (welcomeSound) {
         document.body.classList.remove("dark-theme");
     }
 
-    // Cambiar entre modo claro y oscuro
-    themeButton.addEventListener("click", () => {
+  document.addEventListener("DOMContentLoaded", () => {
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    if (!themeToggle || !themeIcon) return;
+
+    // Recuperar el tema guardado
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-theme");
+        themeIcon.className = "fa-solid fa-sun";
+    } else {
+        document.body.classList.remove("dark-theme");
+        themeIcon.className = "fa-regular fa-moon";
+    }
+
+    // Cambiar el tema al pulsar el botón
+    themeToggle.addEventListener("click", () => {
         document.body.classList.toggle("dark-theme");
 
-        const isDark = document.body.classList.contains("dark-theme");
+        const darkMode = document.body.classList.contains("dark-theme");
 
-        localStorage.setItem("theme", isDark ? "dark" : "light");
+        localStorage.setItem("theme", darkMode ? "dark" : "light");
+
+        themeIcon.className = darkMode
+            ? "fa-solid fa-sun"
+            : "fa-regular fa-moon";
     });
 });
