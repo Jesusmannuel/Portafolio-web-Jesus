@@ -1201,3 +1201,84 @@ footer {
         bottom: 10px;
     }
 }
+
+/* BOTON DE DESCARGA DEL CURRICULUM */
+
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.btn-download:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ANIMACIONES AL BAJAR POR LA PAGINA */
+
+.reveal-scroll {
+    opacity: 0;
+    transform: translateY(45px);
+    filter: blur(4px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        filter 0.8s ease;
+}
+
+.reveal-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* APARICION DESDE LOS LADOS */
+
+.reveal-left {
+    transform: translateX(-45px);
+}
+
+.reveal-right {
+    transform: translateX(45px);
+}
+
+.reveal-scroll.visible.reveal-left,
+.reveal-scroll.visible.reveal-right {
+    transform: translateX(0);
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.skill-card,
+.project-card,
+.fact-card,
+.timeline-content {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.fact-card:hover,
+.timeline-content:hover {
+    transform: translateY(-7px);
+}
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-scroll {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+}
