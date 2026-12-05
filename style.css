@@ -1,5 +1,5 @@
 :root {
-   --bg: #f4faff;
+    --bg: #f4faff;
     --surface: #ffffff;
     --surface-soft: #eaf6ff;
     --text: #18334a;
@@ -8,10 +8,6 @@
     --primary-dark: #1687c5;
     --border: #d9eaf5;
     --shadow: 0 12px 35px rgba(45, 133, 185, 0.10);
-
-    --bg-1: #f4faff;
-    --bg-2: #dcefff;
-    --bg-3: #eaf6ff;
 }
 
 body.dark-theme {
