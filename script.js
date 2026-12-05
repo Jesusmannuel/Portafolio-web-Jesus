@@ -118,3 +118,87 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+/* ==================================
+   ANIMACIONES AL BAJAR POR LA PAGINA
+================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const elementos = document.querySelectorAll(`
+        .section-heading,
+        .about-text,
+        .fact-card,
+        .timeline-item,
+        .skill-card,
+        .language-strip,
+        .project-card,
+        .contact-copy,
+        .contact-email,
+        .contact-form
+    `);
+
+    elementos.forEach((elemento, index) => {
+        elemento.classList.add("reveal-on-scroll");
+        elemento.style.setProperty(
+            "--reveal-delay",
+            `${(index % 4) * 120}ms`
+        );
+    });
+
+    const observador = new IntersectionObserver((entradas) => {
+
+        entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) {
+                entrada.target.classList.add("reveal-visible");
+                observador.unobserve(entrada.target);
+            }
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    elementos.forEach((elemento) => {
+        observador.observe(elemento);
+    });
+
+});
+
+
+/* ==================================
+   SONIDO DE BIENVENIDA
+================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const bienvenida = document.getElementById("welcome-message");
+    const sonido = document.getElementById("welcomeSound");
+
+    if (!bienvenida || !sonido) return;
+
+    sonido.volume = 0.45;
+
+    function reproducirBienvenida() {
+        sonido.currentTime = 0;
+
+        const reproduccion = sonido.play();
+
+        if (reproduccion) {
+            reproduccion.catch(() => {
+                console.log(
+                    "El navegador necesita una interacción para reproducir el sonido."
+                );
+            });
+        }
+    }
+
+    // Intentar reproducir cuando aparece la bienvenida
+    reproducirBienvenida();
+
+    // Si el navegador bloquea el sonido, permitir activarlo al pulsar
+    bienvenida.addEventListener("click", reproducirBienvenida, {
+        once: true
+    });
+
+});
