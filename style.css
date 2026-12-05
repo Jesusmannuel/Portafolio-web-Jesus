@@ -1282,3 +1282,66 @@ footer {
         transition: none;
     }
 }
+
+/* FONDO ANIMADO TIPO AURORA */
+
+.bubbles-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(53,169,232,.10), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(90,140,255,.10), transparent 38%);
+}
+
+.bubbles-background::before,
+.bubbles-background::after {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: .45;
+    animation: auroraMovimiento 18s ease-in-out infinite alternate;
+}
+
+.bubbles-background::before {
+    background: #53c4ff;
+    top: 5%;
+    left: -180px;
+}
+
+.bubbles-background::after {
+    background: #789aff;
+    right: -180px;
+    bottom: 0;
+    animation-delay: -8s;
+    animation-duration: 22s;
+}
+
+.dark-theme .bubbles-background::before {
+    background: #087fbd;
+    opacity: .35;
+}
+
+.dark-theme .bubbles-background::after {
+    background: #315db8;
+    opacity: .30;
+}
+
+@keyframes auroraMovimiento {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(100px, 60px) scale(1.2);
+    }
+
+    100% {
+        transform: translate(-50px, 120px) scale(.9);
+    }
+}
